@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LINE =
-  'I was ten minutes from done when the power cut hit, and my laptop’s autosave had been quietly saving nothing since Tuesday.';
+  'My laptop died at 99% done, and the backup was a screenshot of a loading bar.';
 
 // Validation guard: the entry must be exactly one non-empty line. Fail loudly
 // instead of writing a bad entry.
