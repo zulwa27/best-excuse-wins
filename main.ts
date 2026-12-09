@@ -1,21 +1,20 @@
-// Best Excuse Wins — make.fun entry.
-// Writes exactly one line — the funniest excuse for missing a deadline —
-// to /output/entry.txt, or to $MAKEFUN_OUTPUT_DIR/entry.txt when that variable is set.
-// Node 22, standard library only, deterministic: the same line every run.
+// Best Excuse Wins — a make.fun one-liner entry.
+// This little program writes one funny excuse for missing a deadline
+// into entry.txt, where the bounty judge reads it from.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const LINE =
-  'My laptop died at 99% done, and the backup was a screenshot of a loading bar.';
+const EXCUSE =
+  "My laptop died at 99% done, and the backup was a screenshot of a loading bar.";
 
-// Validation guard: the entry must be exactly one non-empty line. Fail loudly
-// instead of writing a bad entry.
-if (LINE.length === 0 || LINE.includes('\n')) {
-  console.error('error: entry must be one non-empty line');
+// Sanity check before writing: the entry has to be exactly one line and not
+// empty. If it is not, say so and stop instead of writing a broken entry.
+if (!EXCUSE || EXCUSE.includes("\n")) {
+  console.error("invalid entry: expected one non-empty line");
   process.exit(1);
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'entry.txt'), LINE + '\n', 'utf8');
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), EXCUSE + "\n", "utf8");
